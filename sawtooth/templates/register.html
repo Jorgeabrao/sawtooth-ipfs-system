@@ -1,0 +1,36 @@
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro</title>
+</head>
+<body>
+  <h1>Cadastro de Médico ou Paciente</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li style="color: {% if category == 'success' %}green{% else %}red{% endif %};">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <label for="cpf">CPF:</label>
+    <input type="text" name="cpf" required><br>
+
+    <label for="name">Nome:</label>
+    <input type="text" name="name" required><br>
+
+    <label for="tipo">Tipo:</label>
+    <select name="tipo">
+      <option value="patient">Paciente</option>
+      <option value="doctor">Médico</option>
+    </select><br>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+  <a href="{{ url_for('index') }}">Voltar</a>
+</body>
+</html>

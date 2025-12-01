@@ -1,0 +1,7 @@
+
+flask
+ipfshttpclient==0.8.0a2
+requests
+sawtooth-sdk==1.1.5
+sawtooth-signing==1.1.5
+PyYAML

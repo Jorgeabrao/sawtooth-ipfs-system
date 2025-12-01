@@ -1,0 +1,36 @@
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Prontuário</title>
+</head>
+<body>
+  <h1>Cadastro de Prontuário Médico</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li style="color: {% if category == 'success' %}green{% else %}red{% endif %};">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post" enctype="multipart/form-data">
+    <label for="cpf">CPF do Paciente:</label>
+    <input type="text" name="cpf" required><br>
+
+    <label for="id_record">ID do Prontuário:</label>
+    <input type="text" name="id_record" required><br>
+
+    <label for="title">Título:</label>
+    <input type="text" name="title" required><br>
+
+    <label for="file">Arquivo (PDF, imagem, etc):</label>
+    <input type="file" name="file" required><br><br>
+
+    <button type="submit">Enviar</button>
+  </form>
+  <a href="{{ url_for('index') }}">Voltar</a>
+</body>
+</html>

@@ -1,0 +1,20 @@
+.venv/
+.git/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.tmp
+*.swp
+node_modules/
+.ipynb_checkpoints/
+dist/
+build/
+.eggs/
+.tox/
+.mypy_cache/
+.pytest_cache/
+.env
+.env.*
+# volumes do docker não ficam no repo; não precisa excluir

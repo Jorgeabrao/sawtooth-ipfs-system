@@ -1,0 +1,16 @@
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Início</title>
+</head>
+<body>
+  <h1>Sistema de Saúde em Blockchain</h1>
+  <ul>
+    <li><a href="{{ url_for('register') }}">Cadastrar Paciente ou Médico</a></li>
+    <li><a href="{{ url_for('record') }}">Cadastrar Prontuário Médico</a></li>
+    <li><a href="{{ url_for('view_record') }}">Visualizar Prontuário</a></li>
+    <li><a href="{{ url_for('request_record') }}">Solicitar Acesso a Prontuário</a></li>
+    <li><a href="{{ url_for('grant_access') }}">Conceder/Negar Acesso</a></li>
+  </ul>
+</body>
+</html>

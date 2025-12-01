@@ -1,0 +1,36 @@
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitar Acesso</title>
+</head>
+<body>
+  <h1>Solicitar Acesso a Prontuário</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li style="color: {% if category == 'success' %}green{% else %}red{% endif %};">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <label for="doctor_cpf">CPF do Médico:</label>
+    <input type="text" name="doctor_cpf" required><br>
+
+    <label for="patient_cpf">CPF do Paciente:</label>
+    <input type="text" name="patient_cpf" required><br>
+
+    <label for="id_record">ID do Prontuário:</label>
+    <input type="text" name="id_record" required><br>
+
+    <label for="id_request">ID da Solicitação:</label>
+    <input type="text" name="id_request" required><br><br>
+
+    <button type="submit">Solicitar</button>
+  </form>
+  <a href="{{ url_for('index') }}">Voltar</a>
+</body>
+</html>

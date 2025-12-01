@@ -1,0 +1,78 @@
+services:
+  validator:
+    image: hyperledger/sawtooth-validator:1.2
+    container_name: validator
+    expose:
+      - "4004"   # component
+      - "5050"   # consensus
+      - "8800"   # network
+    volumes:
+      - validator_data:/var/lib/sawtooth
+      - validator_logs:/var/log/sawtooth
+      - validator_keys:/etc/sawtooth/keys
+    command:
+      - bash
+      - -lc
+      - >
+        if [ ! -f /etc/sawtooth/keys/validator.priv ]; then sawadm keygen; fi;
+        if [ ! -f /root/.sawtooth/keys/root.priv ]; then sawtooth keygen -q root; fi;
+        exec sawtooth-validator -vv --endpoint tcp://validator:8800 --bind component:tcp://0.0.0.0:4004 --bind consensus:tcp://0.0.0.0:5050 --bind network:tcp://0.0.0.0:8800
+
+  devmode-engine:
+    image: hyperledger/sawtooth-devmode-engine-rust:1.2
+    container_name: devmode-engine
+    depends_on: [validator]
+    command: ["devmode-engine-rust", "-C", "tcp://validator:5050"]
+
+  rest-api:
+    image: hyperledger/sawtooth-rest-api:1.2
+    container_name: rest-api
+    depends_on: [validator]
+    ports:
+      - "8008:8008"
+    command: ["sawtooth-rest-api", "-C", "tcp://validator:4004", "--bind", "0.0.0.0:8008"]
+
+  settings-tp:
+    image: hyperledger/sawtooth-settings-tp:1.2
+    container_name: settings-tp
+    depends_on: [validator]
+    command: ["settings-tp", "-C", "tcp://validator:4004"]
+  tp:
+    image: python:3.9-slim
+    container_name: tp
+    depends_on: [validator]
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONPATH=/app
+      - VALIDATOR_ENDPOINT=tcp://validator:4004
+      - DEBIAN_FRONTEND=noninteractive
+    command:
+      - bash
+      - -lc
+      - >
+        apt-get update &&
+        apt-get install -y --no-install-recommends build-essential pkg-config libsecp256k1-dev &&
+        pip install --no-cache-dir protobuf==3.20.3 sawtooth-sdk==1.2.5 sawtooth-signing==1.1.5 &&
+        python -m sawtooth.server.main
+
+  ipfs:
+    image: ipfs/kubo:release
+    container_name: ipfs
+    ports:
+      - "5001:5001"
+      - "8080:8080"
+    volumes:
+      - ipfs_staging:/export
+      - ipfs_data:/data/ipfs
+    command: ["daemon", "--migrate=true", "--enable-gc"]
+
+volumes:
+  validator_data:
+  validator_logs:
+  validator_keys:
+  ipfs_staging:
+  ipfs_data:

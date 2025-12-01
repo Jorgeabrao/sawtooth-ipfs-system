@@ -1,0 +1,29 @@
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Visualizar Prontuário</title>
+</head>
+<body>
+  <h1>Visualização de Prontuário</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <ul>
+        {% for category, message in messages %}
+          <li style="color: {% if category == 'success' %}green{% else %}red{% endif %};">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form method="post">
+    <label for="hash">Hash IPFS do Prontuário:</label>
+    <input type="text" name="hash" required><br><br>
+    <button type="submit">Baixar Prontuário</button>
+  </form>
+  {% if filename %}
+    <p>Arquivo baixado: <a href="{{ url_for('static', filename='downloads/' ~ filename) }}" target="_blank">Clique aqui para abrir</a></p>
+  {% endif %}
+  <a href="{{ url_for('index') }}">Voltar</a>
+</body>
+</html>
